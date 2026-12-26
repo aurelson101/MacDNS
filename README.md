@@ -6,6 +6,8 @@ A menu bar app for macOS that controls your DNS: run your own recursive resolver
 
 Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 
+**[Read the guide](docs/GUIDE.md)**: how it works, configuration, troubleshooting.
+
 <img src="screenshots/panel.png" alt="MacDNS menu bar panel" width="360">
 
 ## Features
@@ -19,6 +21,8 @@ Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 - **Filtering**: blocked domains, always-allowed domains, blocklists by URL.
 - **Private domains** and per-domain forwarding to your router, NAS or VPN.
 - **Leak protection**: blocks unencrypted DNS to any other server (not available in sovereign mode).
+- **Public Wi-Fi login**: switches to the network's DNS for 5 minutes, then back.
+- **Update notice** when a new version is published (can be turned off).
 - **Speed test** across providers.
 
 ## Screenshots
@@ -57,6 +61,14 @@ Changing DNS settings requires your administrator password.
 - Leak protection covers unencrypted DNS (port 53) only, not apps that use their own DoH or DoT.
 
 ## Changelog
+
+### 1.2
+- Public Wi-Fi login in sovereign mode.
+- Notice when a new version is available.
+- Uninstall also removes the login item.
+- Fixed: after an update, the power button could restart the previous configuration without the new protections.
+- Fixed: updating the engine now also replaces the password-free helper script.
+- New [guide](docs/GUIDE.md).
 
 ### 1.1
 - Security: the root watchdog no longer writes inside the resolver's unprivileged directory.
