@@ -66,6 +66,12 @@ Changing DNS settings requires your administrator password.
 ### 1.3
 - Leak protection now works in sovereign mode and survives a restart.
 - Export and import of settings.
+- DNS rebinding protection now also covers addresses pointing to your own Mac.
+- Faster answers when authoritative servers are slow: an expired answer can be served meanwhile.
+- Fixed: leak protection could be lost if sovereign mode failed to start, or during a public Wi-Fi login.
+- Fixed: the watchdog could miss a failure because of cached DNSSEC data.
+- Fixed: a daily "domains loaded" message appeared without any list configured.
+- The app now offers to update an outdated leak protection, and refuses "Open at login" when run from the disk image.
 
 ### 1.2
 - Public Wi-Fi login in sovereign mode.

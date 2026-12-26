@@ -74,7 +74,7 @@ A watchdog runs every 30 seconds in sovereign mode. It:
 
 **Public Wi-Fi (hotel, station, airport).** These networks show their login page only if you use their DNS. In sovereign mode, click **Sign in to public Wi-Fi**, open any web page, and sign in. MacDNS returns to sovereign mode within about 5 minutes, or when you click **Resume now**. In provider mode, choose **Automatic (router)**, sign in, then pick your provider again.
 
-**Updates.** Replace the app in Applications with the new one and open it. If sovereign mode is on, click **Update engine**. MacDNS checks GitHub once a day for a new version; you can turn this off in **Settings > General**. It never downloads or installs anything by itself.
+**Updates.** Replace the app in Applications with the new one and open it. If sovereign mode is on, click **Update engine**. If only leak protection is on, click **Update protection** when offered. MacDNS checks GitHub once a day for a new version; you can turn this off in **Settings > General**. It never downloads or installs anything by itself.
 
 ## Leak protection
 
@@ -127,7 +127,7 @@ Provider identifiers: `cloudflare`, `cloudflare-secure`, `cloudflare-family`, `d
 
 ### Services on your own network
 
-DNS rebinding protection drops public DNS answers that point to private addresses. If a service stops resolving (Plex and some NAS or router names do this), add its domain under **Private domains > Per-domain forwarding**, with your router as the server.
+DNS rebinding protection drops public DNS answers that point to private addresses or to your own Mac. If a service stops resolving (Plex and some NAS or router names do this), add its domain under **Private domains > Per-domain forwarding**, with your router as the server.
 
 ## Command line
 
