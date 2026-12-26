@@ -1,6 +1,6 @@
 # MacDNS guide
 
-How MacDNS works, and how to configure and repair it. Applies to version 1.3.
+How MacDNS works, and how to configure and repair it. Applies to version 1.4.
 
 - [How it works](#how-it-works)
 - [First run](#first-run)
@@ -78,9 +78,11 @@ A watchdog runs every 30 seconds in sovereign mode. It:
 
 ## Leak protection
 
-Turn it on in the menu bar panel. The macOS firewall then refuses unencrypted DNS (port 53) to any server other than the one in use. In sovereign mode, only the resolver itself may reach outside servers.
+Turn it on in the menu bar panel. The macOS firewall then refuses unencrypted DNS (port 53) and DoT or DoQ (port 853) to any server other than the one in use. In sovereign mode, only the resolver itself may reach outside servers.
 
-It stays on after a restart, until you turn it off. It pauses during a public Wi-Fi login. It does not cover apps that use their own DoH or DoT (some browsers do).
+Servers of the DoT profiles created with **Install DoT** are also let through on port 853. A DoT profile from another tool stops working while leak protection is on: turn the protection off, or create the profile from MacDNS (**Custom DNS**).
+
+It stays on after a restart, until you turn it off. It pauses during a public Wi-Fi login. It does not cover DoH, which looks like any HTTPS traffic (some browsers use it).
 
 To check it, run `dig @4.2.2.2 example.com` in Terminal: it must fail.
 
@@ -120,6 +122,7 @@ Your settings are plain text files in `~/Library/Application Support/MacDNS/`. Q
 | `custom.txt` | One line: name, addresses, DoH URL, DoT host | `Home\|192.168.1.2\|\|` |
 | `fallback.txt` | A provider identifier, or `none` | `dns4eu-libre` |
 | `journal.txt` | `on` to log blocked domains | `on` |
+| `dot.txt` | Provider of an installed DoT profile, written by **Install DoT**, not exported | `google` |
 
 Blocklists can be in hosts format, Adblock DNS format (`||domain^`) or one domain per line.
 

@@ -20,7 +20,7 @@ Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 - **Encrypted DNS profiles** (DoH / DoT) to install in System Settings.
 - **Filtering**: blocked domains, always-allowed domains, blocklists by URL.
 - **Private domains** and per-domain forwarding to your router, NAS or VPN.
-- **Leak protection**: blocks unencrypted DNS to any other server, in every mode, and stays on after a restart.
+- **Leak protection**: blocks unencrypted DNS and DoT to any other server, in every mode, and stays on after a restart.
 - **Backup**: export and import your settings.
 - **Public Wi-Fi login**: switches to the network's DNS for 5 minutes, then back.
 - **Update notice** when a new version is published (can be turned off).
@@ -59,9 +59,15 @@ Changing DNS settings requires your administrator password.
 ## Security notes
 
 - MacDNS is not notarized and runs a script with administrator rights when you type your password. Another program running in your session could tamper with the app before you do. Install it only from this page and check the SHA-256 published with the release.
-- Leak protection covers unencrypted DNS (port 53) only, not apps that use their own DoH or DoT.
+- Leak protection covers DNS (port 53) and DoT/DoQ (port 853), not DoH, which looks like any HTTPS traffic.
 
 ## Changelog
+
+### 1.4
+- Leak protection also blocks DoT and DoQ (port 853). The engine, the DNS in use and the DoT profiles created by MacDNS are let through.
+- **Test connection** reports whether DoT to another server goes through.
+
+If you use a DoT profile, click **Install DoT** once again after upgrading, so that leak protection knows about it. A DoT profile from another tool stops working while leak protection is on.
 
 ### 1.3
 - Leak protection now works in sovereign mode and survives a restart.
