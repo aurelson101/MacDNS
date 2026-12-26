@@ -2,7 +2,7 @@
 
 A menu bar app for macOS that controls your DNS: run your own recursive resolver, or switch between public providers in one click.
 
-**[Download MacDNS 1.0 (DMG)](https://github.com/aurelson101/MacDNS/releases/latest/download/MacDNS-1.0.dmg)**
+**[Download MacDNS (DMG)](https://github.com/aurelson101/MacDNS/releases/latest/download/MacDNS.dmg)**
 
 Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 
@@ -12,6 +12,8 @@ Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 
 - **Sovereign mode**: a bundled [Unbound](https://nlnetlabs.nl/projects/unbound/about/) resolver answers directly from the root servers, with DNSSEC validation and query name minimisation.
 - **Fallback**: if direct resolution fails, the engine relays to a provider over encrypted DNS (unencrypted only if encryption is blocked) and notifies you.
+- **DNS rebinding protection**: public names cannot point to addresses on your network (use per-domain forwarding for services that rely on this).
+- **New network adapters** are pointed to the local resolver while sovereign mode is on, including ones you set back to automatic by hand.
 - **One-click providers**: Cloudflare, DNS4EU, AdGuard, CleanBrowsing, Google, or your own server, over IPv4 and IPv6.
 - **Encrypted DNS profiles** (DoH / DoT) to install in System Settings.
 - **Filtering**: blocked domains, always-allowed domains, blocklists by URL.
@@ -48,6 +50,23 @@ Changing DNS settings requires your administrator password.
 - Sovereign mode installs the engine in `/Library/Application Support/MacDNS` and two background services in `/Library/LaunchDaemons`.
 - "Stop asking" (optional) installs a sudo rule limited to a fixed list of commands. Any program running in your session can then use those commands too.
 - **Uninstall the engine and services** (Settings > General) removes all of the above and restores automatic DNS. Do this before deleting the app.
+
+## Security notes
+
+- MacDNS is not notarized and runs a script with administrator rights when you type your password. Another program running in your session could tamper with the app before you do. Install it only from this page and check the SHA-256 published with the release.
+- Leak protection covers unencrypted DNS (port 53) only, not apps that use their own DoH or DoT.
+
+## Changelog
+
+### 1.1
+- Security: the root watchdog no longer writes inside the resolver's unprivileged directory.
+- DNS rebinding protection.
+- Fallback no longer stays stuck if a network blocks encrypted DNS after switching to it, and never uses your custom DNS.
+- Newly plugged adapters no longer bypass sovereign mode.
+- A failed blocklist download no longer empties your lists.
+- The app tells you when the installed engine is outdated.
+
+Upgrading: replace the app, open it, then click **Update engine** if sovereign mode is on.
 
 ## Status
 
