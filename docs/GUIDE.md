@@ -1,10 +1,12 @@
 # MacDNS guide
 
-How MacDNS works, and how to configure and repair it. Applies to version 1.2.
+How MacDNS works, and how to configure and repair it. Applies to version 1.3.
 
 - [How it works](#how-it-works)
 - [First run](#first-run)
 - [Everyday use](#everyday-use)
+- [Leak protection](#leak-protection)
+- [Backup](#backup)
 - [Configuration](#configuration)
 - [Command line](#command-line)
 - [Troubleshooting](#troubleshooting)
@@ -47,6 +49,7 @@ A watchdog runs every 30 seconds in sovereign mode. It:
 | `/Library/Application Support/MacDNS/` | Resolver, scripts, generated configuration, counters | Sovereign mode |
 | `/Library/LaunchDaemons/local.macdns.unbound.plist` | Resolver service | Sovereign mode |
 | `/Library/LaunchDaemons/local.macdns.watch.plist` | Watchdog service | Sovereign mode |
+| `/Library/LaunchDaemons/local.macdns.protect.plist` | Restores leak protection after a restart | Leak protection |
 | `/Library/PrivilegedHelperTools/local.macdns.sh` | Script runnable without a password | "Stop asking" |
 | `/private/etc/sudoers.d/macdns` | The exact list of allowed commands | "Stop asking" |
 | `~/Library/LaunchAgents/local.macdns.plist` | Login item | "Open at login" |
@@ -72,6 +75,18 @@ A watchdog runs every 30 seconds in sovereign mode. It:
 **Public Wi-Fi (hotel, station, airport).** These networks show their login page only if you use their DNS. In sovereign mode, click **Sign in to public Wi-Fi**, open any web page, and sign in. MacDNS returns to sovereign mode within about 5 minutes, or when you click **Resume now**. In provider mode, choose **Automatic (router)**, sign in, then pick your provider again.
 
 **Updates.** Replace the app in Applications with the new one and open it. If sovereign mode is on, click **Update engine**. MacDNS checks GitHub once a day for a new version; you can turn this off in **Settings > General**. It never downloads or installs anything by itself.
+
+## Leak protection
+
+Turn it on in the menu bar panel. The macOS firewall then refuses unencrypted DNS (port 53) to any server other than the one in use. In sovereign mode, only the resolver itself may reach outside servers.
+
+It stays on after a restart, until you turn it off. It pauses during a public Wi-Fi login. It does not cover apps that use their own DoH or DoT (some browsers do).
+
+To check it, run `dig @4.2.2.2 example.com` in Terminal: it must fail.
+
+## Backup
+
+**Settings > General > Export settings** saves your lists, private domains, custom DNS and options to one file. **Import settings** replaces them. Private domains and forwarding can redirect names, so only import a file you trust.
 
 ## Configuration
 

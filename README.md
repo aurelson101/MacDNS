@@ -20,7 +20,8 @@ Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 - **Encrypted DNS profiles** (DoH / DoT) to install in System Settings.
 - **Filtering**: blocked domains, always-allowed domains, blocklists by URL.
 - **Private domains** and per-domain forwarding to your router, NAS or VPN.
-- **Leak protection**: blocks unencrypted DNS to any other server (not available in sovereign mode).
+- **Leak protection**: blocks unencrypted DNS to any other server, in every mode, and stays on after a restart.
+- **Backup**: export and import your settings.
 - **Public Wi-Fi login**: switches to the network's DNS for 5 minutes, then back.
 - **Update notice** when a new version is published (can be turned off).
 - **Speed test** across providers.
@@ -61,6 +62,10 @@ Changing DNS settings requires your administrator password.
 - Leak protection covers unencrypted DNS (port 53) only, not apps that use their own DoH or DoT.
 
 ## Changelog
+
+### 1.3
+- Leak protection now works in sovereign mode and survives a restart.
+- Export and import of settings.
 
 ### 1.2
 - Public Wi-Fi login in sovereign mode.
