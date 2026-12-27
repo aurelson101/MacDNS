@@ -20,7 +20,8 @@ Requires macOS 14 or later on Apple Silicon. Nothing else to install.
 - **Encrypted DNS profiles** (DoH / DoT) to install in System Settings.
 - **Filtering**: blocked domains, always-allowed domains, blocklists by URL.
 - **Private domains** and per-domain forwarding to your router, NAS or VPN.
-- **Leak protection**: blocks unencrypted DNS and DoT to any other server, in every mode, and stays on after a restart.
+- **Leak protection**: one switch, in every mode, blocks unencrypted DNS and DoT to any other server, and DoH to well-known resolvers. It is verified when turned on and stays on after a restart.
+- **No repeated password**: MacDNS offers to authorize it once (optional).
 - **Backup**: export and import your settings.
 - **Public Wi-Fi login**: switches to the network's DNS for 5 minutes, then back.
 - **Update notice** when a new version is published (can be turned off).
@@ -59,9 +60,19 @@ Changing DNS settings requires your administrator password.
 ## Security notes
 
 - MacDNS is not notarized and runs a script with administrator rights when you type your password. Another program running in your session could tamper with the app before you do. Install it only from this page and check the SHA-256 published with the release.
-- Leak protection covers DNS (port 53) and DoT/DoQ (port 853), not DoH, which looks like any HTTPS traffic.
+- Leak protection covers DNS (port 53), DoT/DoQ (port 853) and DoH to well-known public resolvers. DoH to any other server looks like normal HTTPS traffic and is not blocked. A VPN or another firewall can bypass the protection.
 
 ## Changelog
+
+### 1.5
+- Leak protection in one switch, verified when turned on.
+- DoH to well-known resolvers is blocked.
+- **Forget profiles** button.
+- An unreachable blocklist no longer stops the others from updating.
+- Clearer main panel; speed test ranked by median time.
+- Fixed: a failed resume could leave leak protection off; the app could freeze while refreshing large lists.
+
+If you use a DoH profile, click **Install DoH** once again after upgrading.
 
 ### 1.4
 - Leak protection also blocks DoT and DoQ (port 853). The engine, the DNS in use and the DoT profiles created by MacDNS are let through.

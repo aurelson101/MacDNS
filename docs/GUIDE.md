@@ -78,11 +78,13 @@ A watchdog runs every 30 seconds in sovereign mode. It:
 
 ## Leak protection
 
-Turn it on in the menu bar panel. The macOS firewall then refuses unencrypted DNS (port 53) and DoT or DoQ (port 853) to any server other than the one in use. In sovereign mode, only the resolver itself may reach outside servers.
+Flip the **Leak protection** switch in the menu bar panel. It works in every mode without changing it: with automatic DNS, only the servers given by your network are allowed. The macOS firewall then refuses unencrypted DNS (port 53) and DoT or DoQ (port 853) to any server other than the one in use. In sovereign mode, only the resolver itself may reach outside servers.
 
-Servers of the DoT profiles created with **Install DoT** are also let through on port 853. A DoT profile from another tool stops working while leak protection is on: turn the protection off, or create the profile from MacDNS (**Custom DNS**).
+DoH (port 443) to well-known public resolvers is refused too. MacDNS then sends test queries and warns you if one gets through; if names stop resolving, it turns the protection off again.
 
-It stays on after a restart, until you turn it off. It pauses during a public Wi-Fi login. It does not cover DoH, which looks like any HTTPS traffic (some browsers use it).
+Servers of the profiles created with **Install DoH** or **Install DoT** are also let through. After removing a profile, click **Forget profiles**. A profile from another tool may stop working while leak protection is on: turn the protection off, or create the profile from MacDNS (**Custom DNS**).
+
+It stays on after a restart, until you turn it off. It pauses during a public Wi-Fi login. It cannot block DoH to a server it does not know, which looks like any HTTPS traffic, and a VPN or another firewall can bypass it.
 
 To check it, run `dig @4.2.2.2 example.com` in Terminal: it must fail.
 
@@ -122,7 +124,7 @@ Your settings are plain text files in `~/Library/Application Support/MacDNS/`. Q
 | `custom.txt` | One line: name, addresses, DoH URL, DoT host | `Home\|192.168.1.2\|\|` |
 | `fallback.txt` | A provider identifier, or `none` | `dns4eu-libre` |
 | `journal.txt` | `on` to log blocked domains | `on` |
-| `dot.txt` | Provider of an installed DoT profile, written by **Install DoT**, not exported | `google` |
+| `dot.txt`, `doh.txt` | Providers of your encryption profiles, written by **Install DoT** / **Install DoH**, not exported | `google` |
 
 Blocklists can be in hosts format, Adblock DNS format (`||domain^`) or one domain per line.
 
@@ -139,7 +141,6 @@ The same actions are available from Terminal:
 ```sh
 S=/Applications/MacDNS.app/Contents/Resources/dns.sh
 
-"$S" status     # DNS of each network service
 "$S" list       # provider identifiers
 "$S" test       # connection test
 "$S" bench      # speed of each provider
