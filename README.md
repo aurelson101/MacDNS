@@ -64,6 +64,10 @@ Changing DNS settings requires your administrator password.
 
 ## Changelog
 
+### 1.6
+- Fixed: leak detection relied on a single test server that often does not answer, so **Test connection** could report "blocked" while leak protection was off. Several servers are now tried.
+- Fixed: servers that leak protection allows (your network's DNS, your DoT profiles) are no longer reported as a leak.
+
 ### 1.5
 - Leak protection in one switch, verified when turned on.
 - DoH to well-known resolvers is blocked.
