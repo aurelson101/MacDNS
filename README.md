@@ -64,6 +64,9 @@ Changing DNS settings requires your administrator password.
 
 ## Changelog
 
+### 1.7
+- Fixed: a power cut or forced stop while the sovereign engine was being replaced could leave the Mac without name resolution. DNS is now set to automatic during the replacement, so your network's DNS answers for those few seconds.
+
 ### 1.6
 - Fixed: leak detection relied on a single test server that often does not answer, so **Test connection** could report "blocked" while leak protection was off. Several servers are now tried.
 - Fixed: servers that leak protection allows (your network's DNS, your DoT profiles) are no longer reported as a leak.
