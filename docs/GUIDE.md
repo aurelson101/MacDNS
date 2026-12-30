@@ -1,12 +1,13 @@
 # MacDNS guide
 
-How MacDNS works, and how to configure and repair it. Applies to version 1.4.
+How MacDNS works, and how to configure and repair it. Applies to version 1.7.
 
 - [How it works](#how-it-works)
 - [First run](#first-run)
 - [Everyday use](#everyday-use)
 - [Leak protection](#leak-protection)
 - [Backup](#backup)
+- [Restoring the previous DNS](#restoring-the-previous-dns)
 - [Configuration](#configuration)
 - [Command line](#command-line)
 - [Troubleshooting](#troubleshooting)
@@ -91,6 +92,19 @@ To check it, run `dig @4.2.2.2 example.com` in Terminal: it must fail.
 ## Backup
 
 **Settings > General > Export settings** saves your lists, private domains, custom DNS and options to one file. **Import settings** replaces them. Private domains and forwarding can redirect names, so only import a file you trust.
+
+## Restoring the previous DNS
+
+Available from the next version (not in 1.7).
+
+Before a change you ask for (choosing a provider, automatic DNS, turning sovereign mode on), MacDNS saves the DNS servers of each network service. **Restore previous DNS** applies them again, then reads them back. It asks for your password.
+
+- **Confirmed**: every saved service shows the saved servers again.
+- **Not confirmed**: a service is missing or unreadable, or a server differs. Check **System Settings > Network**. The saved copy is kept.
+
+If a change fails or is interrupted, the copy taken before it is kept when you retry.
+
+Limits: only DNS server addresses are saved, not search domains, profiles or VPN settings. Changes made by the watchdog or the public Wi-Fi login are not saved. A configuration that used sovereign mode cannot be restored once the engine is stopped: turn sovereign mode on instead. Behaviour with a VPN has not been tested.
 
 ## Configuration
 
